@@ -1,4 +1,5 @@
 <title>Trivet Prototype</title>
+<meta name="claude:search" content="A clickable phone prototype of Trivet, a restaurant equipment repair subscription app. Chefs pick a plan, report broken machines, call an expert and track repairs; technicians go online, accept timed job offers, check in, log diagnoses, request quote approval, write completion reports and see earnings. Dark green, brass and cream mobile app screens with a simulator panel.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700&display=swap">
@@ -296,6 +297,56 @@ textarea.input { min-height: 110px; resize: none; line-height: 1.45; }
 .checkbox { width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--lav); background: var(--paper); display: grid; place-items: center; flex: none; }
 .checkbox.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
+/* ---------- technician side: same palette; dark green carries live, money-bearing moments ---------- */
+.tag-pro { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: var(--brass); border-radius: 6px; padding: 3px 7px; }
+.onl { display: flex; align-items: center; gap: 12px; border-radius: 14px; padding: 14px 16px; background: var(--paper); border: 1px solid var(--line); text-align: left; width: 100%; }
+.onl .grow { display: flex; flex-direction: column; gap: 2px; }
+.onl.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.onl.on .small { color: #D9D2BF; }
+.onl .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--lav); flex: none; }
+.onl.on .dot { background: #7FD49A; box-shadow: 0 0 0 4px rgba(127,212,154,.25); }
+.onl.on .toggle { background: var(--brass); }
+.offer { background: var(--ink); color: var(--paper); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 0 0 3px var(--brass); }
+.offer .small { color: #D9D2BF; }
+.offer .pay { font-size: 32px; font-weight: 600; color: var(--brass); letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.offer .btn.quiet { background: transparent; color: var(--paper); border: 1.5px solid rgba(255,255,255,.35); }
+.ring-t { position: relative; width: 56px; height: 56px; flex: none; display: grid; place-items: center; font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ring-t svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.ring-t circle { fill: none; stroke-width: 4; }
+.ring-t .bg { stroke: rgba(255,255,255,.18); }
+.ring-t .fg { stroke: var(--brass); stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.ring-t.hot .fg { stroke: var(--tomato); }
+.steps { display: flex; flex-direction: column; }
+.stp { display: flex; gap: 12px; align-items: flex-start; position: relative; padding-bottom: 14px; }
+.stp:last-child { padding-bottom: 0; }
+.stp::before { content: ""; position: absolute; left: 11px; top: 24px; bottom: 0; width: 2px; background: var(--lav); }
+.stp:last-child::before { display: none; }
+.stp.d::before { background: var(--ink); }
+.stp i { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--lav); background: var(--paper); flex: none; display: grid; place-items: center; font-style: normal; }
+.stp i .svg { width: 14px; height: 14px; stroke-width: 2.6; }
+.stp.d i { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.stp.c i { border-color: var(--tomato); background: var(--tomato-tint); }
+.stp.c i::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--tomato); }
+.stp .st { font-weight: 600; padding-top: 2px; }
+.stp.c .st { color: var(--tomato-ink); }
+.stp:not(.d):not(.c) .st { color: var(--muted); font-weight: 500; }
+.covres { border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+.covres .small { color: var(--ink); margin-top: 2px; }
+.covres.ok { background: var(--ok-tint); }
+.covres.ask { background: var(--tomato-tint); border: 1.5px solid var(--tomato); }
+.photo2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ph { border: 1.5px dashed var(--lav); border-radius: 12px; aspect-ratio: 4/3; background: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-weight: 600; font-size: 13px; color: var(--muted); }
+.ph.on { border: 1px solid var(--line); background: repeating-linear-gradient(135deg, #d8d2c2 0 8px, #c9c2b0 8px 16px); color: var(--ink); }
+.earn { background: var(--ink); color: var(--paper); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.earn .small { color: #D9D2BF; }
+.earn .price { color: var(--brass); }
+.bars { display: flex; align-items: flex-end; gap: 8px; height: 66px; margin-top: 10px; }
+.bars div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; font-size: 11px; color: #D9D2BF; height: 100%; }
+.bars b { display: block; width: 100%; background: rgba(255,255,255,.22); border-radius: 4px; }
+.bars .today b { background: var(--brass); }
+.bars .today { color: var(--paper); font-weight: 600; }
+.cbtn .answer { background: #3F8F5C; }
+
 @keyframes draw { from { stroke-dashoffset: 1; } }
 @keyframes pop { from { transform: scale(.6); opacity: 0; } }
 .sheet:not(.in), .banner:not(.in), .toast:not(.in) { animation: none; }
@@ -310,11 +361,12 @@ textarea.input { min-height: 110px; resize: none; line-height: 1.45; }
 <div class="stage">
   <aside class="guide">
     <h2 id="guideMark">trivet</h2>
-    <p>A clickable prototype for chefs: pick a plan, report a broken machine, call an expert, and track the repair.</p>
+    <p>A clickable prototype for chefs and technicians: pick a plan, report a broken machine, call an expert, track the repair, or take jobs as a tech.</p>
     <ol>
       <li>Sign up as a chef to choose a plan.</li>
       <li>Or log in to land in a kitchen on the Standard plan.</li>
       <li>Book a repair, then play the technician with the <b>Tech simulator</b> below.</li>
+      <li>Or pick <b>Technician</b> to take jobs. The panel becomes a kitchen simulator.</li>
     </ol>
     <div class="sim" id="sim"></div>
     <p>All prices and data are made up.</p>
@@ -487,7 +539,7 @@ function seedRepairs() {
 let S;
 function fresh() {
   return {
-    screen: 'welcome', stack: [], role: 'signup',
+    screen: 'welcome', stack: [], role: 'signup', side: 'chef', t: freshT(),
     user: { name: 'Jordan Lee', restaurant: 'Harvest Table', email: 'jordan@harvesttable.co' },
     kitchen: { type: null, size: null, address: 'Not added yet' },
     cats: [], invoices: [], su: { name: '', restaurant: '', address: '', email: '', pw: '', pw2: '' }, suErr: null,
@@ -508,7 +560,7 @@ const first = n => n.split(' ')[0];
 
 /* ---------------- navigation ---------------- */
 function go(screen, opts = {}) { if (!opts.replace) S.stack.push(S.screen); S.screen = screen; S.sheet = null; S.editIdx = -1; render(true); }
-function back() { S.screen = S.stack.pop() || (S.plan ? 'tab' : 'welcome'); S.sheet = null; S.editIdx = -1; render(true); }
+function back() { S.screen = S.stack.pop() || (S.side === 'tech' && S.t.ok ? 't-home' : S.plan ? 'tab' : 'welcome'); S.sheet = null; S.editIdx = -1; render(true); }
 function home() { S.stack = []; S.screen = 'tab'; S.sheet = null; render(true); }
 let toastT, bannerT;
 function toast(t) { S.toast = t; render(); clearTimeout(toastT); toastT = setTimeout(() => { S.toast = null; render(); }, 2400); }
@@ -555,10 +607,6 @@ V.role = () => `<div class="screen">${hdr('')}
     <button class="tile" data-act="pickRole" data-arg="tech" style="padding:28px 8px"><span class="tile-ic">${I('wrench', 'lg')}</span><span style="font-size:16px">Technician</span></button>
   </div></div></div>`;
 
-V.tech = () => `<div class="screen">${hdr('')}
-  <div class="hero"><span class="tile-ic" style="width:72px;height:72px;border-radius:20px">${I('wrench', 'lg')}</span>
-  <h1 class="h center">The technician app is coming next</h1><p class="sub">This build covers the chef side.</p></div>
-  <div class="foot"><button class="btn quiet" data-act="back">Back</button></div></div>`;
 
 V.login = () => `<div class="screen">${hdr('')}
   <div class="body"><h1 class="h">Welcome back</h1>
@@ -909,6 +957,7 @@ const SIM = [
   ['cancel', 'Tech cancels', r => ['assigned', 'onway'].includes(r.status)]
 ];
 function simHTML() {
+  if (S.side === 'tech') return tSimHTML();
   const r = simRepair();
   if (!r) return `<h3>Tech simulator</h3><p class="now">No open repair. Report one in the app, then play the technician here.</p>`;
   return `<h3>Tech simulator</h3><p class="now">${esc(eqOf(r).name)} · ${r.tech ? r.tech.name : 'no tech yet'} · <b>${statusText(r)}</b></p>
@@ -1011,7 +1060,7 @@ function cleanProblem(text) { let p = text.trim().replace(/^(the|my|our)\s+/i, '
 const A = {
   back, restart: () => { S = fresh(); render(true); }, go: a => go(a),
   role: a => { S.role = a; go('role'); },
-  pickRole: a => go(a === 'tech' ? 'tech' : S.role === 'signup' ? 'su-account' : 'login'),
+  pickRole: a => { if (a !== 'tech') return go(S.role === 'signup' ? 'su-account' : 'login'); S.side = 'tech'; if (S.role === 'signup') go('t-signup'); else techLogin(); },
   demoLogin: () => { S = fresh(); S.equipment = seedEquipment(); S.repairs = seedRepairs(); S.plan = true; S.tier = 'standard'; S.calledBefore = true; S.cats = CATS.map(c => c.id); S.kitchen = { type: 'Restaurant', size: 'medium', address: '1520 Sansom St, Philadelphia' }; S.invoices = [{ mo: 'Nov 2026' }, { mo: 'Oct 2026', extra: 310 }, { mo: 'Sep 2026' }]; home(); },
   saveAccount: () => { const pw = document.getElementById('upw').value, pw2 = document.getElementById('upw2').value;
     S.su = { name: val('un'), restaurant: val('ur'), address: val('ua'), email: val('ue'), pw, pw2 };
@@ -1153,6 +1202,267 @@ function assign(r, tech = TECHS[0]) {
   push('Tech assigned', `${tech.name} · ★ ${tech.rating} · ${slotLabel(r.slot)}`);
 }
 
+/* ================= technician side (phase B) =================
+   Decisions: Technician tab of the decision log. The tech app runs its own sample jobs; no shared server. */
+const ME = { name: 'Marco Rossi', ini: 'MR', skill: 'Refrigeration & cooking', rating: 4.9 };
+const PAY = { visit: 85, call: 25 };
+const TTRADES = ['Refrigeration', 'Cooking equipment', 'Dish machines', 'Ice & beverage'];
+const TEAMK = [['Sam Ortiz', 'Sous chef'], ['Priya Nair', 'Closing cook'], ['Someone else', 'Name them in your report']];
+const KRATE = [['access', 'Easy to get in'], ['ready', 'Equipment was ready'], ['respect', 'Staff were respectful']];
+const OFFERS = {
+  offerE: { kitchen: 'Osteria Nove', addr: '212 S 12th St', dist: '0.8 mi', eq: 'Fryer 2', model: 'Pitco SG14', cat: 'fryer', problem: 'Won’t heat up', emerg: true, when: 'ASAP', secs: 120 },
+  offerS: { kitchen: 'Saffron House', addr: '1830 Walnut St', dist: '2.1 mi', eq: 'Dish machine', model: 'Hobart AM15', cat: 'dish', problem: 'Not draining', emerg: false, when: 'Tomorrow, 10:00 AM', secs: 600 },
+  offerC: { kitchen: 'Harvest Table', addr: '1520 Sansom St', dist: '1.2 mi', eq: 'Combi oven', model: 'Rational iCombi Pro 6', cat: 'oven', problem: 'E34 steam error', emerg: false, when: 'Today, 4:30 PM', secs: 300, fromCall: true, notes: 'Sam said the E34 error came back after a descale. Likely the steam generator.' }
+};
+const CALL = { kitchen: 'Harvest Table', eq: 'Combi oven', problem: 'E34 steam error' };
+const DIAG = {
+  fryer: [{ x: 'Thermostat failed', fix: 'Replaced thermostat', parts: [['Thermostat', 42]], cov: true },
+    { x: 'Pilot assembly worn out', fix: 'Replaced pilot assembly', parts: [['Pilot assembly', 36]], cov: true },
+    { x: 'Fry pot cracked at the seam', fix: 'Replaced the fry pot', parts: [['Fry pot', 180]], cov: false }],
+  dish: [{ x: 'Drain pump seized', fix: 'Replaced drain pump', parts: [['Drain pump', 88]], cov: true },
+    { x: 'Drain line clogged with food', fix: 'Cleared the drain line', parts: [], cov: true },
+    { x: 'Wash arm broken', fix: 'Replaced wash arm', parts: [['Wash arm', 140]], cov: false }],
+  oven: [{ x: 'Steam generator scaled up', fix: 'Descaled steam generator', parts: [['Descaler kit', 24]], cov: true },
+    { x: 'Water inlet valve failed', fix: 'Replaced inlet valve', parts: [['Inlet valve', 65]], cov: true },
+    { x: 'Steam generator burned out', fix: 'Replaced steam generator', parts: [['Steam generator', 640]], cov: false }],
+  fridge: [{ x: 'Condenser coil clogged', fix: 'Cleaned condenser coil', parts: [], cov: true },
+    { x: 'Evaporator fan motor failed', fix: 'Replaced evaporator fan motor', parts: [['Fan motor', 95]], cov: true },
+    { x: 'Door gaskets torn', fix: 'Replaced door gaskets', parts: [['Door gaskets', 140]], cov: false }]
+};
+const TIP = { fryer: 'Boil out the fry pot weekly. A slow heat-up means the thermostat is going.', dish: 'Scrape plates before racking. Food scraps are what kill drain pumps.', oven: 'Descale weekly; your water is hard.', fridge: 'Keep the condenser coil clear and the door shut during rushes.' };
+const MONTH_BASE = 1180; // Dec 1–6, made up
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], TODAY = 2; // Wed, Dec 9
+function freshT() {
+  return { me: null, ok: false, online: false, calls: true, offer: null, call: null, cur: null, rel: 98, clock: NOW, autoDone: false,
+    su: { name: '', brands: '', trade: [], area: '10 mi', hours: ['Afternoons', 'Evenings'], epa: false, ins: false }, suErr: null,
+    jobs: [{ id: 'j1', kitchen: 'Little Fig', addr: '2001 Pine St', dist: '3.4 mi', eq: 'Walk-in cooler', model: 'Kolpak P7', cat: 'fridge', problem: 'Not holding temperature', emerg: false, when: 'Today, 5:30 PM', step: 'accepted', log: { 0: '9:12 AM' }, rep: {} }],
+    earn: [{ d: 0, k: 'visit', what: 'Visit · Dish machine', kitchen: 'Harvest Table', amt: 85 }, { d: 0, k: 'parts', what: 'Parts · Drain pump', kitchen: 'Harvest Table', amt: 88 },
+      { d: 1, k: 'visit', what: 'Visit · Walk-in cooler', kitchen: 'Saffron House', amt: 85 }, { d: 1, k: 'call', what: 'Helpline call', kitchen: 'Bao Bar', amt: 25 },
+      { d: 1, k: 'call', what: 'Helpline call', kitchen: 'Little Fig', amt: 25 }, { d: 2, k: 'visit', what: 'Visit · Range', kitchen: 'Bistro Rue', amt: 85 },
+      { d: 2, k: 'parts', what: 'Parts · Spark igniter', kitchen: 'Bistro Rue', amt: 36 }] };
+}
+const tj = () => S.t.jobs.find(j => j.id === S.t.cur);
+const tclock = (add = 0) => { S.t.clock += add; return fmt(S.t.clock); };
+const partsCost = o => o.parts.reduce((a, p) => a + p[1], 0);
+const jobParts = j => j.declined || !j.diag ? 0 : partsCost(j.diag);
+const weekTotal = () => S.t.earn.reduce((a, e) => a + e.amt, 0);
+const waiting = j => j.quote && j.quote.state === 'waiting';
+const TSTEP = { accepted: 0, nav: 1, diag: 3, repair: 4, part: 4, done: 6 };
+const TLAB = ['Accepted', 'Navigating', 'Checked in', 'Diagnosing', 'Repairing', 'Report sent'];
+const TSTAT = { accepted: 'Accepted', nav: 'On the way', diag: 'Diagnosing', repair: 'Repairing', part: 'Waiting on part' };
+function thome() { S.stack = []; S.screen = 't-home'; S.sheet = null; render(true); }
+function techLogin() { S.side = 'tech'; S.t.me = { ...ME }; S.t.ok = true; S.t.online = true; thome(); autoOffer(); }
+function autoOffer() {
+  if (S.t.autoDone) return; S.t.autoDone = true;
+  setTimeout(() => { if (S.side === 'tech' && S.t.online && !S.t.offer && S.screen === 't-home') makeOffer('offerE'); else S.t.autoDone = false; }, 2500);
+}
+function makeOffer(k) {
+  const b = OFFERS[k]; S.t.offer = { ...b, id: nid('j'), left: b.secs, total: b.secs, log: {}, rep: {} };
+  if (S.screen !== 't-home') push(b.fromCall ? 'First dibs on your call' : 'New job offer', `${b.eq} · ${b.kitchen} · $${PAY.visit}`); else render();
+}
+
+/* countdown ring: brass, turns tomato in the last 30 seconds */
+function ringT(left, total) {
+  const r = 24, c = 2 * Math.PI * r, f = Math.max(0, left / total);
+  return `<div class="ring-t ${left <= 30 ? 'hot' : ''}" role="timer" aria-label="${mmss(left)} left to accept"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="${r}"/><circle class="fg" cx="28" cy="28" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - f)).toFixed(1)}"/></svg>${mmss(left)}</div>`;
+}
+const offerCard = o => `<div class="offer" role="region" aria-label="New job offer">
+  <div class="row" style="align-items:flex-start"><div class="grow"><span class="pill ${o.emerg ? 'warn' : 'ink'}">${o.emerg ? 'Emergency' : o.fromCall ? 'First dibs · from your call' : 'Scheduled'}</span>
+  <div class="ttl" style="font-size:19px;margin-top:10px">${esc(o.eq)} · ${esc(o.problem)}</div><div class="small">${esc(o.model)}</div><div class="small">${esc(o.kitchen)} · ${o.dist} · ${esc(o.when)}</div></div>${ringT(o.left, o.total)}</div>
+  <div><div class="pay">$${PAY.visit}</div><div class="small">Visit pay, plus parts at cost</div></div>
+  <div class="grid2"><button class="btn quiet" data-act="tDecline">Pass</button><button class="btn primary" data-act="tAccept">Accept</button></div></div>`;
+const jobRow = j => `<button class="li" data-act="tOpen" data-arg="${j.id}"><span class="tile-ic">${I(j.cat)}</span><div class="grow"><div class="ttl">${esc(j.kitchen)} · ${esc(j.eq)}</div><div class="small">${j.step === 'part' ? 'Back ' + j.partDay : esc(j.when)} · ${j.dist}</div></div>
+  <span class="pill ${waiting(j) ? 'warn' : j.step === 'part' ? 'blue' : j.step === 'accepted' ? 'grey' : 'ok'}">${waiting(j) ? 'Awaiting OK' : TSTAT[j.step]}</span></button>`;
+
+const TSIM = [
+  ['offerE', 'Emergency offer', () => S.t.online && !S.t.offer],
+  ['offerS', 'Scheduled offer', () => S.t.online && !S.t.offer],
+  ['ring', 'Helpline call', () => S.t.online && S.t.calls && !S.t.call],
+  ['approve', 'Chef approves', () => S.t.jobs.some(waiting)],
+  ['decline', 'Chef declines', () => S.t.jobs.some(waiting)]
+];
+function tDemo() {
+  if (!isMobile()) return '';
+  const c = TSIM.filter(s => s[2]()).map(([k, l]) => `<button class="chip" data-act="tSim" data-arg="${k}">${l}</button>`).join('');
+  return c ? `<div class="demo"><div class="label">Kitchen simulator</div><div class="chips">${c}</div></div>` : '';
+}
+function tSimHTML() {
+  if (!S.t.ok) return `<h3>Kitchen simulator</h3><p class="now">Finish tech sign-up, then send yourself jobs and calls from here.</p>`;
+  return `<h3>Kitchen simulator</h3><p class="now">Play the kitchens and Trivet: send offers and calls, answer quotes.</p>
+  <div class="simbtns">${TSIM.map(([k, l, ok]) => `<button data-act="tSim" data-arg="${k}" ${ok() ? '' : 'disabled'}>${l}</button>`).join('')}</div>`;
+}
+function tsim(a) {
+  const s = TSIM.find(x => x[0] === a); if (!s || !s[2]()) return;
+  if (a === 'offerE' || a === 'offerS') { makeOffer(a); return; }
+  if (a === 'ring') { S.t.call = { ...CALL, state: 'ring', secs: 0 }; go('t-call'); return; }
+  const j = S.t.jobs.find(waiting); S.t.cur = j.id;
+  if (a === 'approve') { j.quote.state = 'approved'; j.step = 'repair'; j.log[3] += ` · approved ${money(j.quote.amt)}`; push('Chef approved', `${money(j.quote.amt)} · ${j.kitchen}. Go ahead.`); }
+  else { j.quote.state = 'declined'; j.declined = true; j.step = 'repair'; j.log[3] += ' · extra work declined'; push('Chef declined the extra work', 'Do only what’s covered, then send your report.'); }
+}
+
+/* ---------- screens ---------- */
+V['t-signup'] = () => { const U = S.t.su;
+  const chipT = (g, t, on) => `<button class="chip ${on ? 'on' : ''}" data-act="tSu" data-arg="${g}|${t}" aria-pressed="${on}">${t}</button>`;
+  const docRow = (k, t, s) => { const on = U[k]; return `<button class="li" data-act="tDoc" data-arg="${k}" aria-pressed="${!!on}"><span class="tile-ic">${I(on ? 'check' : 'camera')}</span><div class="grow"><div class="ttl">${t}</div><div class="small">${on ? 'Photo added' : s}</div></div>${on ? '<span class="pill ok">Added</span>' : '<span class="small">Add photo</span>'}</button>`; };
+  return `<div class="screen">${hdr('')}<div class="body"><h1 class="h">Join Trivet as a tech</h1><p class="sub">We vet every tech so kitchens can trust whoever walks in. About 2 minutes.</p>
+  <div class="field"><label for="tName">Your name</label><input class="input" id="tName" autocomplete="name" placeholder="e.g. Marco Rossi"></div>
+  <div class="label">Your trade</div><div class="chips">${TTRADES.map(t => chipT('trade', t, U.trade.includes(t))).join('')}</div>
+  <div class="field"><label for="tBrands">Brands you know best</label><input class="input" id="tBrands" autocomplete="off" placeholder="e.g. Hobart, True, Rational"></div>
+  <div class="label">Licenses and insurance</div>
+  <div class="list">${docRow('epa', 'EPA 608 certification', U.trade.includes('Refrigeration') ? 'Required for refrigeration' : 'Only for refrigeration work')}${docRow('ins', 'Liability insurance', 'Required')}</div>
+  <div class="label">How far you'll travel</div><div class="chips">${['5 mi', '10 mi', '20 mi'].map(t => chipT('area', t, U.area === t)).join('')}</div>
+  <div class="label">When you work</div><div class="chips">${['Mornings', 'Afternoons', 'Evenings', 'Late night'].map(t => chipT('hours', t, U.hours.includes(t))).join('')}</div>
+  </div>
+  <div class="foot">${S.t.suErr ? `<p class="small" role="alert" style="color:var(--tomato-ink);margin:0">${S.t.suErr}</p>` : ''}<button class="btn primary" data-act="tSignup">Send for review</button></div></div>`; };
+
+V['t-review'] = () => S.t.ok
+  ? `<div class="screen"><div class="hero">${okMark()}<h1 class="h center">You're approved</h1><p class="sub">Go online and matched jobs near you start coming in.</p></div><div class="foot"><button class="btn primary" data-act="tStart">Go online</button></div></div>`
+  : `<div class="screen"><div class="hero"><span class="spin dark" style="width:44px;height:44px"></span><h1 class="h center">Under review</h1><p class="sub">We're checking your licenses and insurance, so kitchens never have to. Usually a day; the demo takes a few seconds.</p></div></div>`;
+
+V['t-home'] = () => { const T = S.t, today = T.jobs.filter(j => j.step !== 'done');
+  return `<div class="screen"><div class="top home"><span class="brand">${MARK(30)}<span class="wordmark sm">trivet</span></span><span class="tag-pro">Pro</span><span class="grow"></span><button class="av" data-act="go" data-arg="t-account" aria-label="Account">${T.me.ini}</button></div>
+  <div class="body">
+  <button class="onl ${T.online ? 'on' : ''}" data-act="tOnline" aria-pressed="${T.online}"><span class="dot"></span><span class="grow"><b>${T.online ? 'You’re online' : 'You’re offline'}</b><span class="small">${T.online ? 'Matched jobs come to you here' : 'Go online to get job offers'}</span></span><span class="toggle ${T.online ? 'on' : ''}"></span></button>
+  ${T.offer ? offerCard(T.offer) : T.online ? `<div class="card" style="flex-direction:row;align-items:center"><span class="spin dark"></span><div class="grow"><div class="ttl">Waiting for offers</div><div class="small">Jobs near you that match your skills</div></div></div>` : ''}
+  <div class="label">Today's jobs · ${today.length}</div>
+  ${today.length ? `<div class="list">${today.map(jobRow).join('')}</div>` : `<p class="sub">No jobs yet today.</p>`}
+  <div class="card"><div class="row"><span class="tile-ic">${I('phone')}</span><div class="grow"><div class="ttl">Take helpline calls</div><div class="small">$${PAY.call} a call · ${T.calls && T.online ? 'Calls can ring you now' : T.calls ? 'When you’re online' : 'Off'}</div></div><button class="toggle ${T.calls ? 'on' : ''}" data-act="tCalls" aria-pressed="${T.calls}" aria-label="Take helpline calls"></button></div></div>
+  <button class="li list" data-act="go" data-arg="t-earn">${I('receipt')}<span class="grow">Earnings</span><span class="small">${money(weekTotal())} this week</span><span class="chev">${I('right', 'sm')}</span></button>
+  ${tDemo()}</div></div>`; };
+
+function tAction(j) {
+  if (j.step === 'accepted') return `<div class="card"><div class="label">Next</div><div class="ttl" style="font-size:20px">Head to ${esc(j.kitchen)}</div><div class="small">${esc(j.addr)}. The kitchen sees you're on the way once you start.</div><button class="btn primary" data-act="tNav">Start navigating</button></div>`;
+  if (j.step === 'nav') return `<div class="card"><div class="label">${j.ret ? 'Return visit' : 'On the way'}</div><div class="ttl" style="font-size:20px">Driving to ${esc(j.kitchen)}</div><div class="small">Check in when you arrive. It logs your arrival time for the kitchen.</div><button class="btn primary" data-act="sheet" data-arg="tCheckin">I'm here, check in</button></div>`;
+  if (j.step === 'diag' && waiting(j)) return `<div class="alert warn"><div class="row"><span class="spin dark"></span><b>Waiting on chef approval · ${money(j.quote.amt)}</b></div><span>${esc(j.diag.fix)}. Sent to ${esc(j.kitchen)}'s admins. Don't start this work yet.</span></div>`;
+  if (j.step === 'diag') return `<div class="card"><div class="label">Next</div><div class="ttl" style="font-size:20px">What's wrong?</div><div class="small">Log what you found and the parts it needs. Trivet checks the kitchen's coverage for you.</div><button class="btn primary" data-act="go" data-arg="t-diag">Log diagnosis</button></div>`;
+  if (j.step === 'part') return `<div class="card"><div class="label">Waiting on part</div><div class="ttl" style="font-size:20px">${esc(j.part)}</div><div class="small">Expected ${j.partDay}. You go back to finish. Same job, no new offer.</div><button class="btn primary" data-act="tPartIn">Part's in, head back</button></div>`;
+  if (j.step === 'repair') { const o = j.diag, ok = !j.quote;
+    return `${j.declined ? `<div class="alert info"><div class="row">${I('info')}<b>Chef declined the extra work</b></div><span>Do only what's covered, then send your report. You're still paid for the visit.</span></div>` : ''}
+    <div class="card"><div class="row"><div class="grow"><div class="label">Repair</div><div class="ttl" style="font-size:20px">${esc(j.declined ? 'Diagnosis only' : o.fix)}</div></div><span class="pill ${j.declined ? 'grey' : 'ok'}">${j.declined ? 'Declined' : ok ? 'Covered' : 'Approved'}</span></div>
+    ${!j.declined && o.parts.length ? o.parts.map(p => `<div class="kv small"><span>${esc(p[0])}</span><b>${money(p[1])}</b></div>`).join('') : ''}
+    <button class="btn primary" data-act="go" data-arg="t-report">Mark fixed, write report</button>
+    ${!j.declined && o.parts.length && !j.partDone ? `<button class="btn quiet" data-act="sheet" data-arg="tPart">Need to order a part</button>` : ''}</div>`; }
+  return '';
+}
+V['t-job'] = () => { const j = tj(), idx = TSTEP[j.step];
+  return `<div class="screen">${hdr(j.kitchen)}<div class="body">
+  <div class="card"><div class="row"><span class="tile-ic">${I(j.cat)}</span><div class="grow"><div class="ttl">${esc(j.eq)} · ${esc(j.problem)}</div><div class="small">${esc(j.model)}</div></div>${j.emerg ? '<span class="pill warn">Emergency</span>' : ''}</div>
+  <div class="kv small"><span>${esc(j.addr)} · ${j.dist}</span><b>${esc(j.when)}</b></div>
+  ${j.notes ? `<div class="hint"><b>From your helpline call</b>${esc(j.notes)}</div>` : ''}</div>
+  ${tAction(j)}
+  <div class="card"><div class="label">Steps</div><div class="steps">${TLAB.map((l, i) => `<div class="stp ${i < idx ? 'd' : i === idx ? 'c' : ''}"><i>${i < idx ? I('check', 'sm') : ''}</i><div class="grow"><div class="st">${l}${i === 4 && j.step === 'part' ? ' · paused for part' : ''}</div>${j.log[i] ? `<div class="small">${esc(j.log[i])}</div>` : ''}</div></div>`).join('')}</div></div>
+  ${['accepted', 'nav'].includes(j.step) && !j.ret ? `<button class="link" data-act="sheet" data-arg="tCancel" style="color:var(--tomato-ink);align-self:center">Can't make it</button>` : ''}
+  ${tDemo()}</div></div>`; };
+
+V['t-diag'] = () => { const j = tj(), opts = DIAG[j.cat] || DIAG.fryer, sel = j.pick, o = opts[sel];
+  return `<div class="screen">${hdr('Diagnosis')}<div class="body"><h1 class="h">What's wrong with the ${esc(j.eq.toLowerCase())}?</h1><p class="sub">Pick what you found. Trivet checks coverage, so you never have to read the kitchen's plan.</p>
+  <div class="list">${opts.map((x, i) => `<button class="li" data-act="tPick" data-arg="${i}" aria-pressed="${sel === i}"><div class="grow"><div class="ttl">${esc(x.x)}</div><div class="small">${x.parts.length ? x.parts.map(p => `${p[0]} · ${money(p[1])}`).join(', ') : 'No parts needed'}</div></div><span class="checkbox ${sel === i ? 'on' : ''}">${sel === i ? I('check', 'sm') : ''}</span></button>`).join('')}</div>
+  ${o ? (o.cov ? `<div class="covres ok">${I('shield')}<div><b>Covered, go ahead</b><div class="small">No charge to the kitchen. Parts paid back to you at cost.</div></div></div>`
+    : `<div class="covres ask">${I('alert')}<div><b>Needs chef approval: ${money(partsCost(o))}</b><div class="small">Goes to the kitchen's admins as a push. Wait for their OK before starting.</div></div></div>`) : ''}
+  </div>${o ? `<div class="foot"><button class="btn primary" data-act="${o.cov ? 'tGoAhead' : 'tAsk'}">${o.cov ? 'Start the repair' : 'Send for approval'}</button></div>` : ''}</div>`; };
+
+V['t-report'] = () => { const j = tj(), o = j.diag, R = j.rep, ready = R.before && R.after;
+  return `<div class="screen">${hdr('Completion report')}<div class="body">
+  <p class="sub">${esc(j.kitchen)} gets this report. It goes into their equipment records.</p>
+  <div class="photo2">${['before', 'after'].map(k => `<button class="ph ${R[k] ? 'on' : ''}" data-act="tPhoto" data-arg="${k}" aria-pressed="${!!R[k]}">${I(R[k] ? 'check' : 'camera')}${R[k] ? (k === 'before' ? 'Before' : 'After') : 'Add ' + k + ' photo'}</button>`).join('')}</div>
+  <div class="card"><div class="kv"><span class="sub">What was wrong</span><b>${esc(o.x)}</b></div><div class="kv"><span class="sub">What was fixed</span><b>${esc(j.declined ? 'Diagnosis only' : o.fix)}</b></div><div class="kv"><span class="sub">Parts used</span><b>${j.declined || !o.parts.length ? 'None' : esc(o.parts.map(p => p[0]).join(', '))}</b></div></div>
+  <div class="field"><label for="tipIn">Watch for (a tip for the kitchen)</label><textarea class="input" id="tipIn" style="min-height:76px">${esc(TIP[j.cat] || TIP.fryer)}</textarea></div>
+  <div class="label">Rate this kitchen · private</div>
+  <div class="chips">${KRATE.map(([k, l]) => `<button class="chip ${R[k] ? 'on' : ''}" data-act="tKRate" data-arg="${k}" aria-pressed="${!!R[k]}">${l}</button>`).join('')}</div>
+  <p class="small" style="margin:0">The kitchen never sees this. It helps us match you to better jobs.</p></div>
+  <div class="foot"><button class="btn primary" data-act="tSubmit" ${ready ? '' : 'disabled'}>Send report</button>${ready ? '' : '<p class="small center" style="margin:0">Add before and after photos to send.</p>'}</div></div>`; };
+
+V['t-done'] = () => { const j = tj(), p = jobParts(j);
+  return `<div class="screen"><div class="body" style="justify-content:center">${okMark()}<h1 class="h center">Report sent</h1><p class="sub center">${esc(j.kitchen)} will rate the visit.</p>
+  <div class="card"><div class="kv"><span class="sub">Visit</span><b>${money(PAY.visit)}</b></div>${p ? `<div class="kv"><span class="sub">Parts paid back</span><b>${money(p)}</b></div>` : ''}
+  <div class="kv" style="align-items:flex-end"><span class="sub">Added to this week</span><span class="bignum">${money(PAY.visit + p)}</span></div></div><p class="small center">Paid out Fridays.</p></div>
+  <div class="foot"><button class="btn primary" data-act="tHome">Back to jobs</button></div></div>`; };
+
+V['t-earn'] = () => { const E = S.t.earn, wk = weekTotal(), per = DAYS.map((d, i) => E.filter(e => e.d === i).reduce((a, e) => a + e.amt, 0)), max = Math.max(...per, 1);
+  return `<div class="screen">${hdr('Earnings')}<div class="body">
+  <div class="earn"><div class="small">This week · Dec 7–13</div><div class="price">${money(wk)}</div><div class="small">Paid out Friday, Dec 11</div>
+  <div class="bars" role="img" aria-label="Earnings by day this week">${DAYS.map((d, i) => `<div class="${i === TODAY ? 'today' : ''}"><b style="height:${Math.max(3, Math.round(per[i] / max * 44))}px"></b>${d}</div>`).join('')}</div></div>
+  <div class="grid2"><div class="card" style="gap:4px"><div class="small">This month</div><div class="tprice">${money(MONTH_BASE + wk)}</div></div><div class="card" style="gap:4px"><div class="small">Visits · calls</div><div class="tprice">${E.filter(e => e.k === 'visit').length} · ${E.filter(e => e.k === 'call').length}</div></div></div>
+  <div class="label">Recent</div>
+  <div class="list">${E.length ? [...E].reverse().map(e => `<div class="li"><span class="tile-ic">${I(e.k === 'call' ? 'phone' : e.k === 'parts' ? 'box' : 'wrench')}</span><div class="grow"><div class="ttl">${esc(e.what)}</div><div class="small">${esc(e.kitchen)} · ${e.d === TODAY ? 'Today' : DAYS[e.d]}</div></div><b>${money(e.amt)}</b></div>`).join('') : '<div class="li small">Nothing yet this week.</div>'}</div>
+  <p class="small">$${PAY.visit} a visit, $${PAY.call} a helpline call, parts paid back at cost. Trivet pays you; kitchens never pay you directly. Made-up numbers.</p></div></div>`; };
+
+V['t-account'] = () => { const T = S.t;
+  return `<div class="screen">${hdr('Account')}<div class="body"><div class="row"><span class="avatar lg">${T.me.ini}</span><div class="grow"><div class="ttl" style="font-size:19px">${esc(T.me.name)}</div><div class="small">${esc(T.me.skill)}</div></div></div>
+  <div class="grid2"><div class="card" style="gap:4px"><div class="small">Rating</div><div class="tprice">${T.me.rating === 'New' ? 'New' : '★ ' + T.me.rating}</div></div><div class="card" style="gap:4px"><div class="small">Reliability</div><div class="tprice">${T.rel}%</div></div></div>
+  <p class="small" style="margin:0">Reliability drops when you cancel a job you accepted. Passing on an offer doesn't count.</p>
+  <div class="list"><button class="li" data-act="go" data-arg="t-earn">${I('receipt')}<span class="grow">Earnings</span><span class="chev">${I('right', 'sm')}</span></button><div class="li">${I('shield')}<span class="grow">Licenses and insurance</span><span class="pill ok">Verified</span></div></div>
+  <div class="list"><button class="li" data-act="logout" style="color:var(--tomato-ink)">${I('logout')}<span class="grow">Log out</span></button></div></div></div>`; };
+
+V['t-call'] = () => { const c = S.t.call, live = c.state === 'live';
+  return `<div class="screen callscr"><div class="callhead"><div class="small">${live ? 'Helpline call · ' + mmss(c.secs) : 'Incoming helpline call'}</div>
+  <span class="avatar xl">${live ? 'SO' : I('phone', 'lg')}</span><div class="ttl" style="font-size:24px">${live ? 'Sam Ortiz' : esc(c.kitchen)}</div>
+  <div class="small">${live ? esc(c.kitchen) + ' · Sous chef' : 'Matched to your specialty · $' + PAY.call}</div><div class="pill ink">About: ${esc(c.eq)} · ${esc(c.problem)}</div></div>
+  <div class="grow"></div>${live ? `<p class="small" style="margin:0 0 20px;max-width:300px">Advise only. If it needs hands on, end the call and say so. You get first dibs on the visit.</p>` : ''}
+  <div class="callbtns">${live ? `<button class="cbtn end" data-act="tCallEnd"><span>${I('phone')}</span>End</button>`
+    : `<button class="cbtn end" data-act="tCallDecline"><span>${I('phone')}</span>Decline</button><button class="cbtn" data-act="tCallAnswer"><span class="answer">${I('phone')}</span>Answer</button>`}</div></div>`; };
+
+V['t-callend'] = () => `<div class="screen">${hdr('', { noBack: true })}<div class="body"><h1 class="h">How did the call end?</h1><p class="sub">${esc(S.t.call.kitchen)} · ${mmss(S.t.call.secs)} · $${PAY.call} earned</p>
+  <button class="btn primary big" data-act="tCallOut" data-arg="fixed">Fixed on the call</button><button class="btn quiet big" data-act="tCallOut" data-arg="visit">Needs a visit</button>
+  <p class="small">If it needs a visit, the job is offered to you first.</p></div></div>`;
+
+Object.assign(SHEETS, {
+  tCheckin: () => `<h3>Check in at ${esc(tj().kitchen)}</h3><p class="sub">Who met you? This logs your arrival time.</p><div class="list">${TEAMK.map((p, i) => `<button class="li" data-act="tCheckin" data-arg="${i}"><span class="avatar">${i < 2 ? initials(p[0]) : I('user', 'sm')}</span><div class="grow"><div class="ttl">${p[0]}</div><div class="small">${p[1]}</div></div></button>`).join('')}</div>`,
+  tPart: () => `<h3>Order a part</h3><p class="sub">The job pauses and you come back to finish it. The kitchen sees the expected date.</p><div class="label">Part arrives</div><div class="chips">${['Thu, Dec 10', 'Fri, Dec 11', 'Mon, Dec 14'].map(d => `<button class="chip" data-act="tPart" data-arg="${d}">${d}</button>`).join('')}</div>`,
+  tCancel: () => `<h3>Can't make it?</h3><p class="sub">We'll match the kitchen with another tech right away. Cancelling after you accept lowers your reliability score (now ${S.t.rel}%).</p><button class="btn dark" data-act="tCancel">Cancel this job</button><button class="btn quiet" data-act="closeSheet">Keep the job</button>`
+});
+
+const _bannerTap = A.bannerTap;
+Object.assign(A, {
+  bannerTap: () => { if (S.side !== 'tech') return _bannerTap(); S.banner = null; clearTimeout(bannerT); if (S.t.offer) thome(); else if (tj() && S.screen !== 't-job') go('t-job'); else render(); },
+  tHome: () => thome(),
+  tSim: a => tsim(a),
+  tOnline: () => { const T = S.t; T.online = !T.online; if (!T.online) T.offer = null; toast(T.online ? 'You’re online' : 'You’re offline. No new offers.'); if (T.online) autoOffer(); },
+  tCalls: () => { S.t.calls = !S.t.calls; render(); },
+  tAccept: () => { const o = S.t.offer; if (!o) return; S.t.offer = null; const j = { ...o, step: 'accepted', log: { 0: tclock(1) } }; delete j.left; delete j.total;
+    S.t.jobs.unshift(j); S.t.cur = j.id; go('t-job'); },
+  tDecline: () => { S.t.offer = null; toast('Passed. It goes to the next tech.'); },
+  tOpen: a => { S.t.cur = a; go('t-job'); },
+  tNav: () => { const j = tj(); j.step = 'nav'; j.log[1] = tclock(2); toast('Opening maps'); },
+  tCheckin: a => { const j = tj(); j.log[2] = `${tclock(12)} · met by ${TEAMK[a][0]}`; if (j.ret) { j.step = 'repair'; j.partDone = true; } else j.step = 'diag'; S.sheet = null; toast('Checked in. The kitchen sees you’re here.'); },
+  tPick: a => { tj().pick = +a; render(); },
+  tGoAhead: () => { const j = tj(); j.diag = (DIAG[j.cat] || DIAG.fryer)[j.pick]; j.step = 'repair'; j.log[3] = `${tclock(15)} · ${j.diag.x}`; back(); },
+  tAsk: () => { const j = tj(); j.diag = (DIAG[j.cat] || DIAG.fryer)[j.pick]; j.quote = { amt: partsCost(j.diag), state: 'waiting' }; j.log[3] = `${tclock(15)} · ${j.diag.x}`; back(); toast('Sent to the kitchen’s admins'); },
+  tPart: a => { const j = tj(); j.step = 'part'; j.partDay = a; j.part = j.diag.parts[0][0]; j.ret = true; j.log[4] = `${tclock(5)} · ordered ${j.part}`; S.sheet = null; toast('Job paused until the part arrives'); },
+  tPartIn: () => { const j = tj(); j.step = 'nav'; j.when = j.partDay; j.log[1] = `${j.partDay} · return visit`; render(); },
+  tPhoto: a => { tj().rep[a] = true; render(); },
+  tKRate: a => { const r = tj().rep; r[a] = !r[a]; render(); },
+  tSubmit: () => { const j = tj(), p = jobParts(j); j.tip = val('tipIn'); j.step = 'done'; j.log[5] = tclock(10);
+    S.t.earn.push({ d: TODAY, k: 'visit', what: `Visit · ${j.eq}`, kitchen: j.kitchen, amt: PAY.visit });
+    if (p) S.t.earn.push({ d: TODAY, k: 'parts', what: `Parts · ${j.diag.parts.map(x => x[0]).join(', ')}`, kitchen: j.kitchen, amt: p });
+    go('t-done', { replace: true }); },
+  tCancel: () => { const j = tj(); S.t.jobs = S.t.jobs.filter(x => x !== j); S.t.cur = null; S.t.rel = Math.max(0, S.t.rel - 2); thome(); toast(`Job cancelled. Reliability now ${S.t.rel}%`); },
+  tSu: a => { const [g, t] = a.split('|'), U = S.t.su; if (g === 'area') U.area = t; else U[g] = U[g].includes(t) ? U[g].filter(x => x !== t) : [...U[g], t]; render(); },
+  tDoc: a => { S.t.su[a] = !S.t.su[a]; render(); },
+  tSignup: () => { const U = S.t.su; U.name = val('tName'); U.brands = val('tBrands');
+    S.t.suErr = !U.name ? 'Add your name.' : !U.trade.length ? 'Pick at least one trade.' : !U.ins ? 'Add a photo of your liability insurance.' : U.trade.includes('Refrigeration') && !U.epa ? 'Refrigeration work needs EPA 608 certification.' : null;
+    if (S.t.suErr) { render(); return; }
+    S.t.me = { name: U.name, ini: initials(U.name), skill: U.trade.join(' · '), rating: 'New' }; S.t.jobs = []; S.t.earn = [];
+    go('t-review'); setTimeout(() => { S.t.ok = true; if (S.screen === 't-review') render(); }, 2600); },
+  tStart: () => { S.t.online = true; thome(); autoOffer(); },
+  tCallAnswer: () => { S.t.call.state = 'live'; render(); },
+  tCallDecline: () => { S.t.call = null; back(); toast('Call passed to the next tech'); },
+  tCallEnd: () => go('t-callend', { replace: true }),
+  tCallOut: a => { const c = S.t.call; S.t.earn.push({ d: TODAY, k: 'call', what: 'Helpline call', kitchen: c.kitchen, amt: PAY.call }); S.t.call = null; thome();
+    if (a === 'visit') makeOffer('offerC'); else toast(`$${PAY.call} added to this week`); }
+});
+
+/* offer countdown: update only the ring so the page doesn't jump while you read */
+setInterval(() => {
+  const T = S.t; if (!T) return;
+  if (T.offer && T.online) {
+    T.offer.left--;
+    if (T.offer.left <= 0) { T.offer = null; toast('Offer expired. It went to the next tech.'); return; }
+    const el = app.querySelector('.ring-t'); if (el) el.outerHTML = ringT(T.offer.left, T.offer.total);
+  }
+  if (S.screen === 't-call' && T.call && T.call.state === 'live') { T.call.secs++; render(); }
+}, 1000);
+
 /* ---------------- live status bar ---------------- */
 const NO_LIVE = ['welcome', 'role', 'tech', 'login', 'repair', 'chat', 'call', 'call-end', 'camera', 'r-booked', 'rate', 'thanks', 'su-done', 'tab'];
 function liveBar() {
@@ -1187,7 +1497,7 @@ function render(nav) {
   if (!nav) keep.forEach(([id, v, f]) => { const el = document.getElementById(id); if (el && el.tagName !== 'BUTTON' && el.type !== 'password' && !el.value) { el.value = v; if (f) el.focus(); } });
   app.classList.toggle('has-live', !!live);
   S._sheet = S.sheet; S._toast = S.toast; if (S.banner) S.banner.shown = true;
-  const dark = S.screen === 'camera' || S.screen === 'call';
+  const dark = S.screen === 'camera' || S.screen === 'call' || S.screen === 't-call';
   sbar.classList.toggle('dark', dark); sbar.style.background = S.screen === 'camera' ? '#1b1b1b' : ''; wrap.style.background = dark && isMobile() ? (S.screen === 'camera' ? '#1b1b1b' : 'var(--ink)') : '';
   simEl.innerHTML = simHTML();
   if (nav) { const b = app.querySelector('.body'); if (b) b.scrollTop = 0; if (S.screen === 'chat') scrollChat(); }
