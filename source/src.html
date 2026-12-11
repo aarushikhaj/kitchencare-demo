@@ -542,7 +542,7 @@ function fresh() {
     screen: 'welcome', stack: [], role: 'signup', side: 'chef', t: freshT(),
     user: { name: 'Jordan Lee', restaurant: 'Harvest Table', email: 'jordan@harvesttable.co' },
     kitchen: { type: null, size: null, address: 'Not added yet' },
-    cats: [], invoices: [], su: { name: '', restaurant: '', address: '', email: '', pw: '', pw2: '' }, suErr: null,
+    cats: [], invoices: [], su: { name: 'Aarushi Khajuria', restaurant: 'Roo’s Bistro', address: '115 S 40th St, Philadelphia, PA 19104', email: 'roo@bistro.com', pw: 'password', pw2: 'password' }, suErr: null,
     equipment: [], pending: [], ctx: 'signup', snapN: 0,
     broken: null, brokenAsk: null, billing: 'monthly', plan: null, tier: null, pickTier: null, nextAdd: 0,
     repairs: [], draft: null, cur: null, call: null, calledBefore: false,
@@ -1234,7 +1234,7 @@ const MONTH_BASE = 1180; // Dec 1–6, made up
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], TODAY = 2; // Wed, Dec 9
 function freshT() {
   return { me: null, ok: false, online: false, calls: true, offer: null, call: null, cur: null, rel: 98, clock: NOW, autoDone: false,
-    su: { name: '', brands: '', trade: [], area: '10 mi', hours: ['Afternoons', 'Evenings'], epa: false, ins: false }, suErr: null,
+    su: { name: 'Aarushi Khajuria', brands: 'Hobart, LG', trade: [], area: '10 mi', hours: ['Afternoons', 'Evenings'], epa: false, ins: false }, suErr: null,
     jobs: [{ id: 'j1', kitchen: 'Little Fig', addr: '2001 Pine St', dist: '3.4 mi', eq: 'Walk-in cooler', model: 'Kolpak P7', cat: 'fridge', problem: 'Not holding temperature', emerg: false, when: 'Today, 5:30 PM', step: 'accepted', log: { 0: '9:12 AM' }, rep: {} }],
     earn: [{ d: 0, k: 'visit', what: 'Visit · Dish machine', kitchen: 'Harvest Table', amt: 85 }, { d: 0, k: 'parts', what: 'Parts · Drain pump', kitchen: 'Harvest Table', amt: 88 },
       { d: 1, k: 'visit', what: 'Visit · Walk-in cooler', kitchen: 'Saffron House', amt: 85 }, { d: 1, k: 'call', what: 'Helpline call', kitchen: 'Bao Bar', amt: 25 },
@@ -1305,11 +1305,11 @@ V['t-signup'] = () => { const U = S.t.su;
   const chipT = (g, t, on) => `<button class="chip ${on ? 'on' : ''}" data-act="tSu" data-arg="${g}|${t}" aria-pressed="${on}">${t}</button>`;
   const docRow = (k, t, s) => { const on = U[k]; return `<button class="li" data-act="tDoc" data-arg="${k}" aria-pressed="${!!on}"><span class="tile-ic">${I(on ? 'check' : 'camera')}</span><div class="grow"><div class="ttl">${t}</div><div class="small">${on ? 'Photo added' : s}</div></div>${on ? '<span class="pill ok">Added</span>' : '<span class="small">Add photo</span>'}</button>`; };
   return `<div class="screen">${hdr('')}<div class="body"><h1 class="h">Join Trivet as a tech</h1><p class="sub">We vet every tech so kitchens can trust whoever walks in. About 2 minutes.</p>
-  <div class="field"><label for="tName">Your name</label><input class="input" id="tName" autocomplete="name" placeholder="e.g. Marco Rossi"></div>
+  <div class="field"><label for="tName">Your name</label><input class="input" id="tName" autocomplete="name" placeholder="e.g. Marco Rossi" value="${esc(U.name)}"></div>
   <div class="label">Your trade</div><div class="chips">${TTRADES.map(t => chipT('trade', t, U.trade.includes(t))).join('')}</div>
-  <div class="field"><label for="tBrands">Brands you know best</label><input class="input" id="tBrands" autocomplete="off" placeholder="e.g. Hobart, True, Rational"></div>
+  <div class="field"><label for="tBrands">Brands you know best</label><input class="input" id="tBrands" autocomplete="off" placeholder="e.g. Hobart, True, Rational" value="${esc(U.brands)}"></div>
   <div class="label">Licenses and insurance</div>
-  <div class="list">${docRow('epa', 'EPA 608 certification', U.trade.includes('Refrigeration') ? 'Required for refrigeration' : 'Only for refrigeration work')}${docRow('ins', 'Liability insurance', 'Required')}</div>
+  <div class="list">${docRow('epa', 'EPA 608 certification', U.trade.includes('Refrigeration') ? 'For refrigeration work · can add later' : 'Only for refrigeration work')}${docRow('ins', 'Liability insurance', 'Can add later')}</div>
   <div class="label">How far you'll travel</div><div class="chips">${['5 mi', '10 mi', '20 mi'].map(t => chipT('area', t, U.area === t)).join('')}</div>
   <div class="label">When you work</div><div class="chips">${['Mornings', 'Afternoons', 'Evenings', 'Late night'].map(t => chipT('hours', t, U.hours.includes(t))).join('')}</div>
   </div>
@@ -1440,7 +1440,7 @@ Object.assign(A, {
   tSu: a => { const [g, t] = a.split('|'), U = S.t.su; if (g === 'area') U.area = t; else U[g] = U[g].includes(t) ? U[g].filter(x => x !== t) : [...U[g], t]; render(); },
   tDoc: a => { S.t.su[a] = !S.t.su[a]; render(); },
   tSignup: () => { const U = S.t.su; U.name = val('tName'); U.brands = val('tBrands');
-    S.t.suErr = !U.name ? 'Add your name.' : !U.trade.length ? 'Pick at least one trade.' : !U.ins ? 'Add a photo of your liability insurance.' : U.trade.includes('Refrigeration') && !U.epa ? 'Refrigeration work needs EPA 608 certification.' : null;
+    S.t.suErr = !U.name ? 'Add your name.' : !U.trade.length ? 'Pick at least one trade.' : null;
     if (S.t.suErr) { render(); return; }
     S.t.me = { name: U.name, ini: initials(U.name), skill: U.trade.join(' · '), rating: 'New' }; S.t.jobs = []; S.t.earn = [];
     go('t-review'); setTimeout(() => { S.t.ok = true; if (S.screen === 't-review') render(); }, 2600); },
