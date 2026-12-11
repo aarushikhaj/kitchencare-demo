@@ -498,7 +498,7 @@ Object.assign(P, {
 
 /* ---------------- plans & coverage ---------------- */
 const TIERS = {
-  basic: { name: 'Basic', for: 'Backup for kitchens with their own tech', pay: '$120 visit, parts at cost', arrive: 'Next open slot', calls: 'Expert calls, 7am–11pm' },
+  basic: { name: 'Basic', for: 'Reliable support for emergencies & small fixes', pay: '$120 visit, parts at cost', arrive: 'Next open slot', calls: 'Expert calls, 7am–11pm' },
   standard: { name: 'Standard', for: 'Predictable monthly costs', pay: '$0 labor, parts up to $300', arrive: 'Next day', calls: 'Expert calls, 7am–11pm' },
   full: { name: 'Full', for: "Kitchens that can't afford downtime", pay: '$0, specialty machines included', arrive: 'Same day · 4 hrs for refrigeration', calls: 'Expert calls, answered first', extra: 'Late-night refrigeration visits' }
 };
@@ -632,12 +632,6 @@ V.login = () => `<div class="screen">${hdr('')}
   <p class="small">Example account, already filled in.</p></div>
   <div class="foot"><button class="btn primary" data-act="demoLogin">Log in</button></div></div>`;
 
-V['su-ballpark'] = () => `<div class="screen">${hdr('', { prog: 2 })}
-  <div class="body"><h1 class="h">Plans for kitchens like yours</h1>
-  <div class="card"><div class="kv"><span>Basic</span><b>$29/mo</b></div><div class="kv"><span>Standard</span><b>around $199/mo</b></div><div class="kv"><span>Full</span><b>around $349/mo</b></div>
-  <p class="small" style="margin:0">Every plan includes live expert calls, 7am–11pm.</p></div>
-  <p class="sub">Add your equipment to see exactly what each plan covers.</p></div>
-  <div class="foot"><button class="btn primary" data-act="startAdd" data-arg="signup">Add equipment</button></div></div>`;
 V['su-account'] = () => `<div class="screen">${hdr('', { prog: 1 })}
   <div class="body"><h1 class="h">Set up your kitchen</h1>
   <div class="field"><label for="un">Your name</label><input class="input" id="un" autocomplete="off" placeholder="e.g. Jordan Lee" value="${esc(S.su.name)}"></div>
@@ -659,7 +653,7 @@ V['su-kitchen'] = () => `<div class="screen">${hdr('', { prog: 2 })}
 V['su-cats'] = () => `<div class="screen">${hdr('', { prog: 2 })}
   <div class="body"><h1 class="h">What do you have?</h1>
   <div class="grid3">${CATS.map(c => `<button class="tile ${S.cats.includes(c.id) ? 'on' : ''}" data-act="cat" data-arg="${c.id}" aria-pressed="${S.cats.includes(c.id)}"><span class="tile-ic">${I(c.id)}</span>${c.name}</button>`).join('')}</div></div>
-  <div class="foot"><button class="btn primary" data-act="go" data-arg="su-ballpark" ${S.cats.length ? '' : 'disabled'}>See ballpark price</button></div></div>`;
+  <div class="foot"><button class="btn primary" data-act="startAdd" data-arg="signup" ${S.cats.length ? '' : 'disabled'}>Add equipment</button></div></div>`;
 V.add = () => { const signup = S.ctx === 'signup'; const list = signup ? S.equipment : [];
   return `<div class="screen">${hdr(signup ? '' : 'Add equipment', signup ? { prog: 3 } : {})}
   <div class="body"><h1 class="h">${signup ? 'Add your equipment' : 'What are you adding?'}</h1>
