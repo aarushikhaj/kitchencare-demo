@@ -353,6 +353,20 @@ textarea.input { min-height: 110px; resize: none; line-height: 1.45; }
 .bars .today { color: var(--paper); font-weight: 600; }
 .cbtn .answer { background: #3F8F5C; }
 
+/* ---------- welcome (W4g): dark poster, name top-left, the trivet between the words ---------- */
+.wel { background: var(--ink); color: #F6F1E7; padding: 24px 24px 22px; text-align: left; }
+.wel-name { font-family: var(--f-mark); font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: -.01em; }
+.wel-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.wel-h { margin: 0; display: flex; flex-direction: column; gap: 14px; font-size: 46px; line-height: 1; font-weight: 700; letter-spacing: -.02em; }
+.wel-h svg { margin: 2px 0; }
+.wel-h .brass { color: #D9A441; }
+.wel-p { margin: 6px 0 0; font-size: 17px; line-height: 1.45; color: #D9D2BF; }
+.wel-foot { display: flex; flex-direction: column; gap: 10px; }
+.wel-btn { min-height: 62px; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font: 700 18px var(--f-body); cursor: pointer; }
+.wel-btn.gold { background: #D9A441; color: var(--ink); border: 0; }
+.wel-btn.line { background: transparent; color: #F6F1E7; border: 1.5px solid rgba(246,241,231,.5); }
+.wel-login { margin: 8px 0 0; font-size: 15px; color: #D9D2BF; }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: #fff; text-decoration: underline; cursor: pointer; }
 @keyframes draw { from { stroke-dashoffset: 1; } }
 @keyframes pop { from { transform: scale(.6); opacity: 0; } }
 .sheet:not(.in), .banner:not(.in), .toast:not(.in) { animation: none; }
@@ -369,10 +383,10 @@ textarea.input { min-height: 110px; resize: none; line-height: 1.45; }
     <h2 id="guideMark">trivet</h2>
     <p>A clickable prototype for chefs and technicians: pick a plan, report a broken machine, call an expert, track the repair, or take jobs as a tech.</p>
     <ol>
-      <li>Sign up as a chef to choose a plan.</li>
+      <li>Tap <b>I run a kitchen</b> to sign up and choose a plan.</li>
       <li>Or log in to land in a kitchen on the Standard plan.</li>
       <li>Book a repair, then play the technician with the <b>Tech simulator</b> below.</li>
-      <li>Or pick <b>Technician</b> to take jobs. The panel becomes a kitchen simulator.</li>
+      <li>Or tap <b>I fix kitchen equipment</b> to take jobs. The panel becomes a kitchen simulator.</li>
     </ol>
     <div class="sim" id="sim"></div>
     <p>All prices and data are made up.</p>
@@ -602,9 +616,12 @@ function liveRepair() { return S.repairs.find(r => isOpen(r) && r.status !== 'fi
 function simRepair() { const c = repair(); return c && isOpen(c) ? c : S.repairs.find(isOpen); }
 const V = {};
 
-V.welcome = () => `<div class="screen">
-  <div class="hero">${MARK(104)}<h1 class="wordmark">trivet</h1><p class="sub" style="font-size:17px">Takes the heat so you don't have to.</p></div>
-  <div class="foot"><button class="btn primary" data-act="role" data-arg="signup">Sign up</button><button class="btn ghost" data-act="role" data-arg="login">Log in</button></div></div>`;
+V.welcome = () => `<div class="screen wel">
+  <div class="wel-name">trivet</div>
+  <div class="wel-mid"><h1 class="wel-h"><span>Between you</span><svg width="115" height="64" viewBox="24 44 72 40" aria-hidden="true"><rect x="24" y="44" width="72" height="14" rx="7" fill="#D9A441"/><g fill="#C8452B"><circle cx="36" cy="76" r="8"/><circle cx="60" cy="76" r="8"/><circle cx="84" cy="76" r="8"/></g></svg><span class="brass">and the heat.</span></h1>
+  <p class="wel-p">Restaurant equipment repair on one monthly plan. Vetted techs, no surprise bills.</p></div>
+  <div class="wel-foot"><button class="wel-btn gold" data-act="startSide" data-arg="chef">I run a kitchen<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="wel-btn line" data-act="startSide" data-arg="tech">I fix kitchen equipment<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <p class="wel-login">Have an account? <button class="linkbtn" data-act="role" data-arg="login">Log in</button></p></div></div>`;
 
 V.role = () => `<div class="screen">${hdr('')}
   <div class="body"><h1 class="h">${S.role === 'signup' ? 'Sign up as' : 'Log in as'}</h1>
@@ -1066,6 +1083,7 @@ function cleanProblem(text) { let p = text.trim().replace(/^(the|my|our)\s+/i, '
 const A = {
   back, restart: () => { S = fresh(); render(true); }, go: a => go(a),
   role: a => { S.role = a; go('role'); },
+  startSide: a => { S.role = 'signup'; A.pickRole(a); },
   pickRole: a => { if (a !== 'tech') return go(S.role === 'signup' ? 'su-account' : 'login'); S.side = 'tech'; if (S.role === 'signup') go('t-signup'); else techLogin(); },
   demoLogin: () => { S = fresh(); S.equipment = seedEquipment(); S.repairs = seedRepairs(); S.plan = true; S.tier = 'standard'; S.calledBefore = true; S.cats = CATS.map(c => c.id); S.kitchen = { type: 'Restaurant', size: 'medium', address: '1520 Sansom St, Philadelphia' }; S.invoices = [{ mo: 'Nov 2026' }, { mo: 'Oct 2026', extra: 310 }, { mo: 'Sep 2026' }]; home(); },
   saveAccount: () => { const pw = document.getElementById('upw').value, pw2 = document.getElementById('upw2').value;
@@ -1503,7 +1521,7 @@ function render(nav) {
   if (!nav) keep.forEach(([id, v, f]) => { const el = document.getElementById(id); if (el && el.tagName !== 'BUTTON' && el.type !== 'password' && !el.value) { el.value = v; if (f) el.focus(); } });
   app.classList.toggle('has-live', !!live);
   S._sheet = S.sheet; S._toast = S.toast; if (S.banner) S.banner.shown = true;
-  const dark = S.screen === 'camera' || S.screen === 'call' || S.screen === 't-call';
+  const dark = S.screen === 'camera' || S.screen === 'call' || S.screen === 't-call' || S.screen === 'welcome';
   sbar.classList.toggle('dark', dark); sbar.style.background = S.screen === 'camera' ? '#1b1b1b' : ''; wrap.style.background = dark && isMobile() ? (S.screen === 'camera' ? '#1b1b1b' : 'var(--ink)') : '';
   simEl.innerHTML = simHTML();
   if (nav) { const b = app.querySelector('.body'); if (b) b.scrollTop = 0; if (S.screen === 'chat') scrollChat(); }
